@@ -36,6 +36,15 @@
       "execution": "instructions-only",
       "requiredCredentials": [],
       "scheduledByDefault": false
+    },
+    {
+      "id": "creator-draft-handoff",
+      "path": "skills/creator-draft-handoff/SKILL.md",
+      "type": "skill",
+      "version": "0.1.0",
+      "execution": "instructions-only",
+      "requiredCredentials": [],
+      "scheduledByDefault": false
     }
   ]
 }

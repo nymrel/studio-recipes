@@ -1,0 +1,14 @@
+{
+  "schema": "creator-handoff/v1",
+  "kind": "draft",
+  "title": "Practice the first decision",
+  "version": "synthetic-v1",
+  "sourceEvidence": [],
+  "originalWork": true,
+  "content": {
+    "setup": "Use two public or synthetic examples.",
+    "firstDecision": "Write down the first choice with its reason.",
+    "counter": "Change one input and compare the result.",
+    "limit": "This fictional example does not represent a real player or client."
+  }
+}

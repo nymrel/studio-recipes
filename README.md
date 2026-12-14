@@ -6,6 +6,7 @@ Portable workflows for building, testing, and launching products. Each recipe is
 - Discovery Preflight: check search readiness without claiming rankings.
 - Checkout Proof: trace payment, receipt, and recovery separately.
 - Journey Event Evidence: observe game and onboarding outcomes without forms.
+- Creator Draft Handoff: share an editable, versioned draft without publishing it.
 
 ## Add a recipe
 
