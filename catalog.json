@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "recipes": [
+    {
+      "id": "release-journey-proof",
+      "path": "skills/release-journey-proof/SKILL.md",
+      "type": "skill",
+      "version": "0.1.0",
+      "execution": "instructions-only",
+      "requiredCredentials": [],
+      "scheduledByDefault": false
+    },
+    {
+      "id": "discovery-preflight",
+      "path": "skills/discovery-preflight/SKILL.md",
+      "type": "skill",
+      "version": "0.1.0",
+      "execution": "instructions-only",
+      "requiredCredentials": [],
+      "scheduledByDefault": false
+    },
+    {
+      "id": "checkout-proof",
+      "path": "skills/checkout-proof/SKILL.md",
+      "type": "skill",
+      "version": "0.1.0",
+      "execution": "instructions-only",
+      "requiredCredentials": [],
+      "scheduledByDefault": false
+    },
+    {
+      "id": "journey-event-evidence",
+      "path": "skills/journey-event-evidence/SKILL.md",
+      "type": "skill",
+      "version": "0.1.0",
+      "execution": "instructions-only",
+      "requiredCredentials": [],
+      "scheduledByDefault": false
+    }
+  ]
+}
