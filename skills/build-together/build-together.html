@@ -1,0 +1,439 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 JalenBuilds LLC (Nymrel)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-yZPYPPzwgAO/nWnKwdZfTe2nVcyx1FRrVw08s3tPFUE='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Build Together · Nymrel</title>
+<meta name="description" content="Start with one goal. Share work, compare observations and resolve disagreements with people and AI agents. A free offline editor with no account.">
+<link rel="canonical" href="https://nymrel-build-together.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Build Together · Nymrel">
+<meta property="og:url" content="https://nymrel-build-together.vercel.app/">
+<meta property="og:description" content="A free offline workspace for people and AI agents to share a goal, compare evidence and decide what to try next.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "Build Together",
+      "url": "https://nymrel-build-together.vercel.app/",
+      "publisher": {"@type": "Organization", "name": "Nymrel", "url": "https://nymrel.com/"},
+      "inLanguage": ["en", "es", "pt-BR"]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Build Together",
+      "description": "An offline editor for sharing a goal, contributions and test results between people and AI agents.",
+      "url": "https://nymrel-build-together.vercel.app/",
+      "downloadUrl": "https://nymrel-build-together.vercel.app/build-together.html",
+      "applicationCategory": "ProductivityApplication",
+      "operatingSystem": "Any",
+      "inLanguage": ["en", "es", "pt-BR"],
+      "license": "https://github.com/nymrel/studio-recipes/blob/main/skills/build-together/LICENSE",
+      "isAccessibleForFree": true,
+      "offers": {"@type":"Offer","price":"0","priceCurrency":"USD"}
+    }
+  ]
+}
+</script>
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:light;--ink:#153834;--teal:#006a5c;--line:#d6e1db;--sub:#506662;--paper:#f7f8f4;--card:white;--lime:#d5f681}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 ui-sans-serif,system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{max-width:1170px;margin:auto;padding:0 32px}
+header,.brand,.bar,.pair,.actions,footer,.tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:750;letter-spacing:-.9px;gap:8px}
+h1,h2,p,pre{margin:0}h1{font-size:clamp(36px,5vw,62px);letter-spacing:-.065em;line-height:1.1;font-weight:680}
+h2{font-size:21px;letter-spacing:-.7px;line-height:1.3}
+.hero{margin:38px 0 28px;align-items:flex-end}.hero p{margin-top:10px;color:var(--sub);max-width:610px;font-size:17px}
+button,select,input,textarea,.btn{font:inherit;color:inherit;min-width:0;max-width:100%;background:var(--card);border:1px solid #b6c9c0;border-radius:10px;padding:10px 12px;min-height:44px}
+button,select,.btn,summary{cursor:pointer;font-size:14px;font-weight:640}button:hover,.btn:hover{background:#ecf6ed}button:disabled{opacity:.6;cursor:default}
+button,.btn{line-height:1.3}button.primary{background:var(--teal);border-color:transparent;color:white}.link{color:var(--teal);padding:5px 0;background:none;border-color:transparent}
+a{color:var(--teal);text-underline-offset:4px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #c45c0e;outline-offset:3px}
+main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(315px,1fr);gap:26px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:20px;padding:26px;background:var(--card);min-width:0}
+section+section{border-top:1px solid var(--line);padding-top:16px;margin-top:22px}
+label{display:block;font-size:14px;font-weight:630;min-width:0}input,textarea,label select{display:block;width:100%;font-size:16px;font-weight:400;line-height:1.45;margin-top:6px}
+textarea{resize:vertical;vertical-align:top}textarea::placeholder,input::placeholder{color:#62756f;opacity:1}
+.large{font-size:21px;letter-spacing:-.45px}#goal{font-size:18px;min-height:92px;margin:13px 0}
+#revLabel{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px}#revision{margin:0}
+small,.sub,footer{font-size:14px;color:var(--sub)}small{display:block;margin-top:8px}
+.entry{margin-top:14px;border-radius:14px;padding:15px;background:#f3f6f3;display:grid;gap:12px}
+.entry .pair{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:10px}
+.entry .control{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}
+.del{font-size:22px;font-weight:400;border-color:transparent;color:var(--sub);width:44px;background:transparent}
+.del:hover{background:#fee6dc;color:#852e0c}
+aside{position:sticky;top:18px;min-width:0}
+.dark{background:var(--ink);color:#fff;border:none}.dark h2{font-size:23px}.dark small{color:#cedfd9}
+.tag{display:inline-block;font-size:13px;padding:5px 10px;border-radius:10px;font-weight:660;background:#2d534e;color:#f1fff7}
+#kind{background:var(--lime);color:var(--ink)}
+#preview,dialog pre{font:inherit;white-space:pre-wrap;overflow:auto;max-height:27vh;min-height:64px;padding:16px 5px 16px 0;margin:16px 0;border-block:1px solid #476460;font-size:15px;line-height:1.55;overflow-wrap:anywhere}
+#preview:empty{display:none}
+#next{font-size:16px;margin-bottom:18px}.dark strong{color:var(--lime);display:block;font-size:13px;margin:14px 0 4px}
+.actions button{flex:1 1 108px;border-color:#72918c;background:transparent;color:white}.actions button:first-child{background:var(--lime);color:var(--ink);border-color:transparent}
+.actions button:hover,button.primary:hover{filter:brightness(.93)}
+.alert{border-radius:10px;background:#fff1d4;color:#723207;font-size:14px;padding:12px;margin-top:12px;white-space:pre-line}
+details{margin:17px 5px}details p{font-size:15px;margin:10px 0}summary{font-size:16px;color:var(--teal)}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;gap:20px}
+dialog{background:white;color:var(--ink);width:min(94%,580px);border:0;border-radius:18px;padding:23px;max-height:90dvh}
+dialog::backdrop{background:#102d2a9c}dialog p,dialog h2{margin-bottom:12px}dialog pre{border-color:var(--line)}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 18px;border:2px solid var(--ink);border-radius:10px;background:white;box-shadow:0 6px 20px #002a2317;z-index:5}
+[hidden],#toast:empty,.alert:empty,.entry:empty{display:none!important}
+@media(max-height:740px){aside{position:static}}
+@media(max-width:850px){main{display:flex;flex-direction:column;gap:18px}aside,main>.panel{width:100%;position:static}.wrap{padding:0 18px}.hero{margin:24px 0 18px}.panel{padding:19px}.hero p{font-size:16px}#preview{max-height:40vh}}
+@media(max-width:520px){.wrap{padding:0 12px}header{padding:14px 0}.pair,.bar{gap:7px}.panel{padding:16px}.entry{padding:12px}.entry .pair{grid-template-columns:1fr auto}.entry .pair label:first-child{grid-column:1/-1}.large,h2{font-size:19px}.brand{font-size:18px}#revLabel{display:block}#revision{margin-top:6px}.hero select{width:100%}.hero{gap:14px}button,select{padding:9px}header>.pair{display:contents}header #language{max-width:52%}header button{width:calc(50% - 6px)}footer{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40" width="36" height="36" fill="none" stroke-width="6"><rect x="4" y="13" width="22" height="22" rx="9" stroke="#007662"/><rect x="14" y="5" width="22" height="22" rx="9" stroke="#e78047"/><path d="M13 13h5q8 0 8 9" stroke="#007662"/></svg>Nymrel</div>
+<div class="pair"><select id="language" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="pt">Português</option></select>
+<button id="open" data-t="open"></button><input hidden type="file" id="file" accept=".json,application/json"><button class="primary" id="newBrief" data-t="newBrief"></button></div>
+</header>
+<div class="hero bar"><div><h1>Build Together</h1><p data-t="intro"></p></div>
+<select id="sample"><option value="" data-t="sample"></option><option value="keyboard" data-t="keyboard"></option><option value="flyer" data-t="flyer"></option></select></div>
+<main>
+<div class="panel">
+<section>
+<label class="large"><span data-t="goal"></span><textarea id="goal" dir="auto" rows="2" maxlength="800" data-p="hintGoal"></textarea></label>
+<label id="revLabel"><span data-t="rev"></span><input id="revision" dir="auto" maxlength="120" data-p="hintRev"></label>
+<small id="revisionHelp" data-t="versionWarn" hidden></small>
+</section>
+<section><div class="bar"><h2 data-t="work"></h2><button class="link" id="addWork" data-t="addWork"></button></div>
+<p class="sub" data-t="workHint"></p><div id="work"></div><div class="alert" id="overlap" role="status"></div></section>
+<section><div class="bar"><h2 data-t="checks"></h2><button class="link" id="addCheck" data-t="addCheck"></button></div>
+<p class="sub" data-t="checkHint"></p><div id="checks"></div><div class="alert" id="issues" role="status"></div></section>
+<section><label class="large"><span data-t="notes"></span><textarea rows="3" id="notes" dir="auto" maxlength="3000" data-p="hintNotes"></textarea></label></section>
+</div>
+<aside>
+<div class="panel dark">
+<div class="bar"><h2 data-t="summary"></h2><span id="kind" class="tag"></span></div>
+<pre tabindex="0" dir="auto" id="preview"></pre><div class="tags" id="stats"></div>
+<strong data-t="next"></strong><p id="next" aria-live="polite"></p>
+<div class="actions"><button id="copy" data-t="share"></button><button id="save" data-t="save"></button></div>
+<small data-t="privacy"></small>
+</div>
+<details><summary data-t="how"></summary><p data-t="flow"></p><p data-t="noAuth"></p></details>
+</aside>
+</main>
+<footer><a href="https://github.com/nymrel/studio-recipes/tree/main/skills/build-together" target="_blank" rel="noopener noreferrer" data-t="guide"></a><a href="https://github.com/nymrel/studio-recipes/blob/main/skills/build-together/LICENSE" target="_blank" rel="noopener noreferrer" data-t="rights"></a><a id="offline" href="./build-together.html" download="build-together.html" data-t="offline"></a></footer>
+</div>
+<dialog id="dialog" aria-labelledby="heading"><h2 id="heading"></h2><div id="content"></div><div class="pair" id="choices"></div></dialog>
+<div role="status" id="toast"></div>
+<script>
+'use strict';
+const messages={"en":{"language":"Language","open":"Open file","newBrief":"Start fresh","title":"Build Together","intro":"Give people and AI agents a shared goal. Let each choose how to get there.","sample":"Try an example","keyboard":"Keyboard access","flyer":"Community flyer","blank":"New brief","demo":"Example","edited":"Edited example","draft":"Your brief","goal":"What should get easier, and for whom?","hintGoal":"People who miss the bus can find the next one in one tap.","rev":"Version","hintRev":"A draft name, date or commit","work":"Who’s helping?","addWork":"+ Add teammate","workHint":"Working alone? Skip this part.","who":"Person or agent","task":"Contribution","target":"Where","hintWho":"Name","hintTask":"What will they change or check?","hintTarget":"File or section","checks":"How will you know?","addCheck":"+ Add check","checkHint":"Try the main action and a likely failure.","test":"Action and expected result","state":"Result","evidence":"What happened?","hintTest":"Try one thing someone can repeat.","hintEvidence":"Include who tried it and what they observed.","pending":"Open","pass":"Passed","fail":"Failed","notes":"What’s still unknown?","hintNotes":"Questions, decisions or a next step for whoever picks this up.","remove":"Remove","removeAsk":"Remove this entry?","untitled":"Untitled brief","summary":"Handoff","next":"Next step","share":"Copy text","save":"Save JSON","privacy":"Your entries stay in this tab. Save a file before leaving or sharing. Review it for private details.","how":"How to collaborate","flow":"Save the JSON and share a copy with a teammate. Ask them to keep the goal and version, add their findings and return the file. Open it here to compare or combine.","offline":"Download offline editor","guide":"Guide and source","rights":"MIT license","noAuth":"A brief is context only. It grants no permission to run commands or publish.","overlap":"Overlapping work. Agree on one editor for","conflict":"Results disagree. Keep this open and repeat the same check together.","unverified":"A result needs an observation and a named check. Treat it as open.","incomplete":"Finish or remove the unnamed check.","start":"Describe one everyday frustration and the change that would help.","solo":"Share the goal or add one check someone can repeat.","retry":"Reproduce the failed check, make a change and test again.","run":"Try the next open check and write down what happened.","done":"Review the combined result and ask someone affected if it helped.","versionWarn":"Changing the goal or version reopens all checks. Previous observations stay visible for reference.","testWarn":"Editing a check reopens it. Update the observation before marking it again.","copyOK":"Text copied","manual":"Select and copy this text","invalid":"Choose a valid Build Together JSON file up to 400 KB. Your current brief is unchanged.","compare":"Compare briefs","current":"Current","incoming":"Incoming","combine":"Combine","replace":"Replace current","cancel":"Cancel","mismatch":"Combining needs the same nonempty goal and version. You can open this as a separate brief instead.","tooBig":"Combining exceeds the space available. Save both briefs separately.","same":"Combining keeps different observations side by side. Review conflicts together.","replaceWarn":"Replacing discards unsaved edits. Save a copy first if you need it.","saved":"Download requested","unsaved":"Unsaved changes","previous":"Earlier observation","reopen":"Reopened checks. Verify previous observations again.","limit":"Maximum of 30 entries.","noRev":"No version","close":"Close","sampleNotice":"Fictional example","noTest":"Unnamed check","selectFile":"Choose a JSON file","newFile":"Create a blank brief","verified":"with evidence","recheck":"Update the observation before marking this check again.","sampleData":"Example data"},"es":{"language":"Idioma","open":"Abrir archivo","newBrief":"Empezar de cero","title":"Construyamos juntos","intro":"Define un objetivo común para las personas y los agentes de IA. Deja que cada quien elija cómo alcanzarlo.","sample":"Probar un ejemplo","keyboard":"Acceso con teclado","flyer":"Volante comunitario","blank":"Nueva ficha","demo":"Ejemplo","edited":"Ejemplo editado","draft":"Tu ficha","goal":"¿Qué debería ser más fácil y para quién?","hintGoal":"Quien pierda el autobús podrá consultar con un toque cuándo pasa el siguiente.","rev":"Versión","hintRev":"Nombre del borrador, fecha o commit","work":"¿Quién colabora?","addWork":"+ Añadir integrante","workHint":"Si trabajas por tu cuenta, omite esta parte.","who":"Persona o agente","task":"Aporte","target":"Dónde","hintWho":"Nombre","hintTask":"¿Qué va a cambiar o revisar?","hintTarget":"Archivo o sección","checks":"¿Cómo sabrás si funcionó?","addCheck":"+ Añadir prueba","checkHint":"Prueba la acción principal y un caso que podría fallar.","test":"Acción y resultado esperado","state":"Resultado","evidence":"¿Qué pasó?","hintTest":"Describe una acción que alguien más pueda repetir.","hintEvidence":"Indica quién hizo la prueba y qué observó.","pending":"Pendiente","pass":"Superada","fail":"Fallida","notes":"¿Qué queda por aclarar?","hintNotes":"Preguntas, decisiones o un próximo paso para quien retome el trabajo.","remove":"Eliminar","removeAsk":"¿Eliminar esta entrada?","untitled":"Ficha sin título","summary":"Resumen para el equipo","next":"Próximo paso","share":"Copiar texto","save":"Guardar JSON","privacy":"Tus datos se quedan en esta pestaña. Guarda el archivo antes de salir o compartirlo. Revisa si contiene información privada.","how":"Cómo colaborar","flow":"Guarda el JSON y comparte una copia con alguien del equipo. Pídele que conserve el objetivo y la versión, añada sus observaciones y te devuelva el archivo. Ábrelo aquí para comparar o combinar las fichas.","offline":"Descargar editor sin conexión","guide":"Guía y código fuente","rights":"Licencia MIT","noAuth":"La ficha solo aporta contexto. No autoriza a ejecutar comandos ni a publicar.","overlap":"Varias tareas coinciden. Acuerden quién se encargará de editar","conflict":"Los resultados difieren. Dejen la prueba pendiente y repítanla juntos.","unverified":"Para validar el resultado, la prueba necesita un nombre y una observación. Déjala pendiente.","incomplete":"Completa o elimina la prueba sin nombre.","start":"Describe una dificultad cotidiana y el cambio que ayudaría a resolverla.","solo":"Comparte el objetivo o añade una prueba que alguien más pueda repetir.","retry":"Reproduce el fallo, haz un cambio y repite la prueba.","run":"Haz la siguiente prueba pendiente y anota qué pasó.","done":"Revisa el resultado conjunto y pregunta a alguien que tenía esa dificultad si el cambio le ayudó.","versionWarn":"Si cambias el objetivo o la versión, todas las pruebas volverán a quedar pendientes. Podrás consultar las observaciones anteriores.","testWarn":"Si editas una prueba, volverá a quedar pendiente. Actualiza la observación antes de marcar el resultado de nuevo.","copyOK":"Texto copiado","manual":"Selecciona y copia este texto","invalid":"Elige un archivo JSON válido de Build Together de hasta 400 KB. La ficha actual sigue intacta.","compare":"Comparar fichas","current":"Actual","incoming":"Recibida","combine":"Combinar","replace":"Reemplazar la actual","cancel":"Cancelar","mismatch":"Para combinar las fichas, completa el objetivo y la versión en ambas con los mismos valores. También puedes abrir esta ficha por separado.","tooBig":"No hay espacio para combinar las fichas. Guarda cada una por separado.","same":"Al combinar las fichas, las observaciones distintas se muestran una junto a otra. Revisen juntos las discrepancias.","replaceWarn":"Si reemplazas la ficha, perderás los cambios sin guardar. Guarda una copia antes si la necesitas.","saved":"Descarga solicitada","unsaved":"Cambios sin guardar","previous":"Observación anterior","reopen":"Las pruebas vuelven a estar pendientes. Verifica de nuevo las observaciones anteriores.","limit":"Máximo de 30 entradas.","noRev":"Sin versión","close":"Cerrar","sampleNotice":"Ejemplo ficticio","noTest":"Prueba sin nombre","selectFile":"Elegir un archivo JSON","newFile":"Crear una ficha en blanco","verified":"con evidencia","recheck":"Actualiza la observación antes de volver a marcar el resultado de esta prueba.","sampleData":"Datos de ejemplo"},"pt":{"language":"Idioma","open":"Abrir arquivo","newBrief":"Começar do zero","title":"Build Together","intro":"Defina um objetivo comum para pessoas e agentes de IA. Deixe cada um escolher como chegar lá.","sample":"Experimentar um exemplo","keyboard":"Acesso pelo teclado","flyer":"Panfleto da comunidade","blank":"Novo plano","demo":"Exemplo","edited":"Exemplo editado","draft":"Seu plano","goal":"O que deve ficar mais fácil e para quem?","hintGoal":"Quem perdeu o ônibus pode consultar o próximo com um toque.","rev":"Versão","hintRev":"Nome do rascunho, data ou commit","work":"Quem está ajudando?","addWork":"+ Adicionar participante","workHint":"Só você no projeto? Pule esta parte.","who":"Pessoa ou agente","task":"Contribuição","target":"Onde","hintWho":"Nome","hintTask":"O que vai mudar ou verificar?","hintTarget":"Arquivo ou seção","checks":"Como saber se deu certo?","addCheck":"+ Adicionar teste","checkHint":"Teste a ação principal e uma falha provável.","test":"Ação e resultado esperado","state":"Resultado","evidence":"O que aconteceu?","hintTest":"Descreva uma ação que outra pessoa possa repetir.","hintEvidence":"Diga quem fez o teste e o que observou.","pending":"Em aberto","pass":"Passou","fail":"Falhou","notes":"O que ainda falta esclarecer?","hintNotes":"Perguntas, decisões ou o próximo passo para quem continuar o trabalho.","remove":"Remover","removeAsk":"Remover este item?","untitled":"Plano sem título","summary":"Resumo para a equipe","next":"Próximo passo","share":"Copiar texto","save":"Salvar JSON","privacy":"Os dados ficam nesta aba. Salve um arquivo antes de sair ou compartilhar. Confira se há dados privados.","how":"Como colaborar","flow":"Salve o JSON e envie uma cópia a alguém da equipe. Peça que mantenha o objetivo e a versão, acrescente o que descobriu e devolva o arquivo. Abra o arquivo aqui para comparar ou combinar os planos.","offline":"Baixar editor offline","guide":"Guia e código-fonte","rights":"Licença MIT","noAuth":"O plano serve apenas para dar contexto. Ele não autoriza executar comandos nem publicar.","overlap":"Há tarefas sobrepostas. Escolham uma só pessoa ou agente para editar","conflict":"Os resultados divergem. Mantenham o teste em aberto e repitam o mesmo teste juntos.","unverified":"Para validar o resultado, descreva o teste e registre o que aconteceu. Por enquanto, o teste fica em aberto.","incomplete":"Complete ou remova o teste sem descrição.","start":"Descreva uma dificuldade do dia a dia e o que ajudaria a resolvê-la.","solo":"Compartilhe o objetivo ou adicione um teste que outra pessoa possa repetir.","retry":"Reproduza a falha, faça uma alteração e teste de novo.","run":"Faça o próximo teste em aberto e registre o que aconteceu.","done":"Revise o resultado conjunto e pergunte a quem tinha essa dificuldade se a mudança ajudou.","versionWarn":"Mudar o objetivo ou a versão reabre todos os testes. As observações anteriores ficam visíveis para consulta.","testWarn":"Editar um teste reabre o item. Atualize a observação antes de marcar o resultado de novo.","copyOK":"Texto copiado","manual":"Selecione e copie este texto","invalid":"Escolha um arquivo JSON válido do Build Together de até 400 KB. Seu plano atual continua igual.","compare":"Comparar planos","current":"Atual","incoming":"Recebido","combine":"Combinar","replace":"Substituir o atual","cancel":"Cancelar","mismatch":"Para combinar os planos, preencha o objetivo e a versão com os mesmos valores nos dois planos. Você também pode abrir este plano separadamente.","tooBig":"Os planos juntos ultrapassam o limite de espaço. Salve cada um separadamente.","same":"Ao combinar os planos, as observações diferentes ficam lado a lado. Revisem as divergências juntos.","replaceWarn":"A substituição descarta alterações não salvas. Se precisar delas, salve uma cópia antes.","saved":"Download solicitado","unsaved":"Alterações não salvas","previous":"Observação anterior","reopen":"Testes reabertos. Confira novamente as observações anteriores.","limit":"Máximo de 30 itens.","noRev":"Sem versão","close":"Fechar","sampleNotice":"Exemplo fictício","noTest":"Teste sem descrição","selectFile":"Escolher arquivo JSON","newFile":"Criar plano em branco","verified":"com evidência","recheck":"Atualize a observação antes de marcar o resultado do teste de novo.","sampleData":"Dados de exemplo"}};
+const samples={"en":{"keyboard":{"format":"build-together/1","goal":"People using a keyboard can export the same CSV as people using a mouse.","revision":"sample-build-7","notes":"Fictional example. Kit will try the keyboard check on this build and share the result with Jo.","work":[{"who":"Jo","task":"Make the Export button work with a keyboard while preserving mouse clicks.","target":"src/export.js"},{"who":"Kit (AI)","task":"Add a test for keyboard activation that catches duplicate downloads.","target":"tests/export.test.js"}],"checks":[{"test":"Click Export once. One CSV should download with all three sample rows.","state":"pass","evidence":"Jo clicked Export once and opened one CSV containing all three sample rows."},{"test":"Tab to Export and press Enter once. One CSV should download with the same three rows.","state":"open","evidence":""}]},"flyer":{"format":"build-together/1","goal":"A neighbor can tell when the free repair workshop starts from a phone photo of the flyer.","revision":"poster-2","notes":"Fictional example. The organizer still needs to confirm the room. Leave the room number off this draft.","work":[{"who":"Sam","task":"Move the start time next to the date in larger type.","target":"Heading"},{"who":"Lee","task":"Check the small photo before printing.","target":"Phone preview"}],"checks":[{"test":"Read the day and start time on a phone without zooming.","state":"pass","evidence":"Lee read Saturday at 10 am from the full photo."},{"test":"Crop the bottom third. Can someone still tell when to arrive?","state":"fail","evidence":"Sam could see Saturday but the time was cut off."}]}},"es":{"keyboard":{"format":"build-together/1","goal":"Quienes usan el teclado pueden exportar el mismo archivo CSV que quienes usan el ratón.","revision":"sample-build-7","notes":"Ejemplo ficticio. Kit hará la prueba con el teclado en esta versión y compartirá el resultado con Jo.","work":[{"who":"Jo","task":"Hacer que el botón «Exportar» funcione con el teclado y siga respondiendo a los clics del ratón.","target":"src/export.js"},{"who":"Kit (AI)","task":"Añadir una prueba que detecte descargas duplicadas al activar el botón con el teclado.","target":"tests/export.test.js"}],"checks":[{"test":"Haz clic una vez en «Exportar». Debe descargarse un solo archivo CSV con las tres filas de ejemplo.","state":"pass","evidence":"Jo hizo clic una vez en «Exportar» y abrió un único archivo CSV con las tres filas de ejemplo."},{"test":"Usa la tecla Tab para llegar a «Exportar» y pulsa Enter una vez. Debe descargarse un solo archivo CSV con las mismas tres filas.","state":"open","evidence":""}]},"flyer":{"format":"build-together/1","goal":"Cualquier vecino puede saber a qué hora empieza el taller gratuito de reparaciones al ver una foto del volante en el celular.","revision":"poster-2","notes":"Ejemplo ficticio. La organización aún debe confirmar el salón. No incluyas el número del salón en este borrador.","work":[{"who":"Sam","task":"Colocar la hora de inicio junto a la fecha con letra más grande.","target":"Encabezado"},{"who":"Lee","task":"Revisar la foto en tamaño pequeño antes de imprimir.","target":"Vista previa en el celular"}],"checks":[{"test":"Leer el día y la hora de inicio en el celular sin ampliar la foto.","state":"pass","evidence":"Lee pudo leer «sábado a las 10 a. m.» en la foto completa."},{"test":"Recorta el tercio inferior de la foto. ¿Se sigue viendo a qué hora hay que llegar?","state":"fail","evidence":"Sam pudo leer «sábado», pero la hora quedó fuera del recorte."}]}},"pt":{"keyboard":{"format":"build-together/1","goal":"Todos conseguem exportar o mesmo arquivo CSV pelo teclado ou pelo mouse.","revision":"sample-build-7","notes":"Exemplo fictício. Kit vai testar o acesso pelo teclado nesta versão e compartilhar o resultado com Jo.","work":[{"who":"Jo","task":"Permitir o uso do botão Exportar pelo teclado sem alterar o comportamento do clique.","target":"src/export.js"},{"who":"Kit (AI)","task":"Adicionar um teste que detecte downloads duplicados ao acionar o botão pelo teclado.","target":"tests/export.test.js"}],"checks":[{"test":"Clique uma vez em Exportar. O navegador deve baixar um único CSV com as três linhas de exemplo.","state":"pass","evidence":"Jo clicou uma vez em Exportar e abriu um único CSV com as três linhas de exemplo."},{"test":"Use Tab para chegar ao botão Exportar e pressione Enter uma vez. O navegador deve baixar um único CSV com as mesmas três linhas.","state":"open","evidence":""}]},"flyer":{"format":"build-together/1","goal":"Qualquer morador consegue saber a que horas começa a oficina gratuita de consertos ao ver uma foto do panfleto no celular.","revision":"poster-2","notes":"Exemplo fictício. A organização ainda precisa confirmar a sala. Deixe o número da sala fora deste rascunho.","work":[{"who":"Sam","task":"Colocar o horário de início ao lado da data, com letras maiores.","target":"Cabeçalho"},{"who":"Lee","task":"Conferir a foto em tamanho reduzido antes de imprimir.","target":"Prévia no celular"}],"checks":[{"test":"Ler o dia e o horário de início no celular sem ampliar a foto.","state":"pass","evidence":"Lee conseguiu ler “sábado às 10h” na foto inteira."},{"test":"Corte o terço inferior da foto. Ainda dá para saber a que horas chegar?","state":"fail","evidence":"Sam conseguiu ler “sábado”, mas o horário ficou fora do recorte."}]}}};
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;return n};
+const blank=()=>({format:'build-together/1',goal:'',revision:'',notes:'',work:[],checks:[]});
+const fields={who:80,task:350,target:180,test:350,evidence:500};
+const groups={work:['who','task','target'],checks:['test','state','evidence']};
+const objectWith=(x,keys)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===keys.length&&keys.every(k=>Object.hasOwn(x,k));
+const fits=(x,n)=>typeof x==='string'&&Array.from(x).length<=n;
+function valid(b){
+  return objectWith(b,Object.keys(blank()))&&b.format===blank().format&&fits(b.goal,800)&&fits(b.revision,120)&&fits(b.notes,3000)&&
+    Object.entries(groups).every(([group,keys])=>Array.isArray(b[group])&&b[group].length<=30&&b[group].every(row=>
+      objectWith(row,keys)&&keys.every(k=>k==='state'?['open','pass','fail'].includes(row[k]):fits(row[k],fields[k]))));
+}
+let lang=(navigator.language||'en').split('-')[0];
+if(!Object.hasOwn(messages,lang))lang='en';
+const t=k=>messages[lang][k];
+let brief=blank(),example='',dirty=false,timer;
+const earlier=new WeakMap();
+function keepEvidence(c){
+  if(c.evidence.trim())earlier.set(c,c.evidence.trim());
+  else earlier.delete(c);
+}
+const isExample=b=>Object.values(samples).some(s=>Object.values(s).some(item=>item.goal===b.goal&&item.revision===b.revision));
+const norm=s=>s.normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+const target=s=>norm(s).replaceAll('\\','/').replace(/\/+/g,'/').replace(/^(\.\/)+|\/+$/g,'');
+function assess(b){
+  const overlap=new Set(), conflicts=new Set(), byTest=new Map(),warnings=[];
+  b.work.forEach((a,i)=>{
+    const x=target(a.target);
+    if(!x)return;
+    for(const row of b.work.slice(0,i)){
+      const y=target(row.target);
+      if(y&&(x===y||x.startsWith(y+'/')||y.startsWith(x+'/')))overlap.add(x.length<=y.length?a.target:row.target);
+    }
+  });
+  for(const c of b.checks){
+    const key=norm(c.test);
+    if(!key)continue;
+    const prior=byTest.get(key);
+    if(prior&&prior.state!==c.state)conflicts.add(prior.test);
+    else byTest.set(key,c);
+  }
+  if(overlap.size)warnings.push(t('overlap')+' '+[...overlap].join(', '));
+  const issues=[];
+  if(conflicts.size)issues.push(t('conflict')+'\n'+[...conflicts].join('\n'));
+  if(b.checks.some(c=>c.state!=='open'&&(!c.evidence.trim()||!c.test.trim())))issues.push(t('unverified'));
+  if(b.checks.some(c=>!c.test.trim()))issues.push(t('incomplete'));
+  warnings.push(...issues);
+  const contested=new Set([...conflicts].map(norm));
+  const states=b.checks.map(c=>!c.evidence.trim()||!c.test.trim()||contested.has(norm(c.test))?'open':c.state);
+  const next=warnings[0]||t(!b.goal.trim()?'start':!states.length?'solo':states.includes('fail')?'retry':states.includes('open')?'run':'done');
+  return {contested,overlap:overlap.size?warnings[0]:'',issues:issues.join('\n'),warnings,next,states};
+}
+const stateName=s=>t(s==='open'?'pending':s);
+function describe(b,a=assess(b)){
+  const lines=[b.goal||t('untitled')];
+  if(b.revision)lines.push(t('rev')+' · '+b.revision);
+  if(b.work.length)lines.push('',t('work'),...b.work.map(w=>'• '+[w.who,w.task,w.target].filter(Boolean).join(' — ')));
+  if(b.checks.length)lines.push('',t('checks'),...b.checks.map((c,i)=>{
+    const reported=a.contested.has(norm(c.test))&&c.state!=='open'&&c.evidence.trim()?' ('+stateName(c.state)+')':'';
+    const label=stateName(a.states[i])+reported;
+    return '• ['+label+'] '+(c.test||t('noTest'))+(c.evidence?'\n  '+(c.state==='open'?t('previous')+' · ':'')+c.evidence:'');
+  }));
+  if(b.notes)lines.push('',t('notes'),b.notes);
+  if(a.warnings.length)lines.push('',...a.warnings);
+  return lines.join('\n');
+}
+function refresh(){
+  const a=assess(brief);
+  $('preview').textContent=brief.goal||brief.revision||brief.work.length||brief.checks.length||brief.notes?describe(brief,a):'';
+  $('kind').textContent=t(example?example==='edited'?'edited':'demo':'draft');
+  $('next').textContent=a.next;
+  $('issues').textContent=a.issues;
+  $('overlap').textContent=a.overlap;
+  $('revisionHelp').hidden=brief.checks.every(c=>c.state==='open');
+  $('stats').replaceChildren();
+  for(const state of ['pass','fail','open']){
+    const count=a.states.filter(s=>s===state).length;
+    if(count){const pill=el('span',count+' '+stateName(state));pill.className='tag';$('stats').append(pill)}
+  }
+}
+function changed(){
+  dirty=true;
+  if(example)example='edited';
+  refresh();
+}
+function toast(msg){
+  clearTimeout(timer);
+  $('toast').textContent=msg;
+  timer=setTimeout(()=>$('toast').textContent='',4600);
+}
+function reopen(i){
+  const c=brief.checks[i];
+  keepEvidence(c);
+  if(c.state==='open')return false;
+  c.state='open';
+  $('state'+i).value='open';
+  return true;
+}
+function promptBox(title,contents,actions){
+  const dialog=$('dialog');
+  $('heading').textContent=title;
+  $('content').replaceChildren(...contents);
+  $('choices').replaceChildren();
+  for(const [key,fn] of actions){
+    const button=el('button',t(key));
+    button.id='do-'+key;
+    if(key==='combine'||key==='replace'&&actions.length===2)button.className='primary';
+    button.onclick=()=>{dialog.close();if(fn)fn()};
+    $('choices').append(button);
+  }
+  dialog.showModal();
+}
+function control(group,i,key){
+  const row=brief[group][i],label=el('label',t(key));
+  const field=el(key==='state'?'select':'textarea');
+  field.id=key+i;
+  if(key==='state'){
+    for(const state of ['open','pass','fail'])field.add(new Option(stateName(state),state));
+    field.onchange=()=>{
+      if(field.value!=='open'&&earlier.has(row)&&earlier.get(row)===row.evidence.trim()){
+        field.value='open';
+        toast(t('recheck'));
+        $('evidence'+i).focus();
+        return;
+      }
+      row.state=field.value;
+      if(row.state==='open')keepEvidence(row);
+      changed();
+    };
+  }else{
+    field.rows=['who','target'].includes(key)?1:2;
+    field.dir='auto';
+    field.maxLength=fields[key];
+    field.placeholder=t('hint'+key[0].toUpperCase()+key.slice(1));
+    field.oninput=()=>{
+      if(key==='test'&&field.value!==row.test&&reopen(i))toast(t('testWarn'));
+      row[key]=field.value;
+      changed();
+    };
+  }
+  field.value=row[key];
+  label.append(field);
+  return label;
+}
+function renderRows(group,focus){
+  const root=$(group),add=$(group==='work'?'addWork':'addCheck');
+  root.replaceChildren();
+  brief[group].forEach((row,i)=>{
+    const entry=el('div'),pair=el('div'),del=el('button','×');
+    entry.className='entry';
+    del.className='del';
+    del.setAttribute('aria-label',t('remove')+' · '+t(group)+' '+(i+1));
+    del.onclick=()=>{
+      const remove=()=>{brief[group].splice(i,1);renderRows(group);changed();add.focus()};
+      if(groups[group].some(k=>k!=='state'&&row[k])||row.state&&row.state!=='open')
+        promptBox(t('removeAsk'),[el('p',row.test||row.task||row.who||row.target||row.evidence)],[['cancel'],['remove',remove]]);
+      else remove();
+    };
+    if(group==='work'){
+      pair.className='pair';
+      pair.append(control(group,i,'who'),control(group,i,'target'),del);
+      entry.append(pair,control(group,i,'task'));
+    }else{
+      pair.className='control';
+      pair.append(control(group,i,'state'),del);
+      entry.append(control(group,i,'test'),pair,control(group,i,'evidence'));
+    }
+    root.append(entry);
+  });
+  add.disabled=brief[group].length>=30;
+  add.title=add.disabled?t('limit'):'';
+  if(focus)root.lastElementChild.querySelector('textarea').focus();
+}
+function render(){
+  document.documentElement.lang=lang;
+  $('language').value=lang;
+  $('language').setAttribute('aria-label',t('language'));
+  $('sample').setAttribute('aria-label',t('sample'));
+  $('file').setAttribute('aria-label',t('selectFile'));
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+  document.querySelectorAll('[data-p]').forEach(n=>n.placeholder=t(n.dataset.p));
+  for(const k of ['goal','revision','notes'])$(k).value=brief[k];
+  renderRows('work');
+  renderRows('checks');
+  refresh();
+}
+function load(b,source='',modified=false){
+  brief=JSON.parse(JSON.stringify(b));
+  for(const c of brief.checks)if(c.state==='open')keepEvidence(c);
+  dirty=modified;
+  example=source;
+  render();
+  $('goal').focus();
+}
+function start(source){
+  const go=()=>load(source?samples[lang][source]:blank(),source);
+  if(dirty)promptBox(t(source?'sample':'newFile'),[el('p',t('replaceWarn'))],[['cancel'],['replace',go]]);
+  else go();
+}
+function combine(a,b){
+  if(!a.goal.trim()||!a.revision.trim()||a.goal!==b.goal||a.revision!==b.revision)return {reason:'mismatch'};
+  const out=JSON.parse(JSON.stringify(a));
+  if(b.notes&&a.notes!==b.notes){
+    const blocks=a.notes.split('\n\n');
+    const extra=b.notes.split('\n\n').filter(item=>!blocks.includes(item));
+    if(extra.length)out.notes=[a.notes,...extra].filter(Boolean).join('\n\n');
+  }
+  for(const [group,keys] of Object.entries(groups)){
+    for(const row of b[group]){
+      if(!out[group].some(w=>keys.every(key=>w[key]===row[key])))out[group].push(row);
+    }
+  }
+  // Only a placeholder with no observation can yield to a reported result.
+  out.checks=out.checks.filter(c=>c.state!=='open'||c.evidence||!c.test.trim()||
+    !out.checks.some(d=>d.test===c.test&&d.state!=='open'&&d.evidence.trim()));
+  return valid(out)?{out}:{reason:'tooBig'};
+}
+function compare(b){
+  const {out,reason}=combine(brief,b);
+  const content=[el('strong',t('current')),el('p',(brief.goal||t('untitled'))+' · '+(brief.revision||t('noRev'))),
+    el('strong',t('incoming')),el('pre',describe(b)),el('p',t(reason||'same'))];
+  content[3].tabIndex=0;
+  const actions=[['cancel']];
+  if(out){
+    const warnings=assess(out).warnings;
+    if(warnings.length){const box=el('p',warnings.join('\n'));box.className='alert';content.push(box)}
+    actions.push(['combine',()=>load(out,example||isExample(b)?'edited':'',true)]);
+  }
+  if(dirty)content.push(el('p',t('replaceWarn')));
+  actions.push(['replace',()=>load(b,isExample(b)?'edited':'')]);
+  promptBox(t('compare'),content,actions);
+}
+$('file').onchange=async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file)return;
+  try{
+    if(file.size>400000)throw Error();
+    const b=JSON.parse(await file.text());
+    if(!valid(b))throw Error();
+    if(!$('dialog').open)compare(b);
+  }catch{toast(t('invalid'))}
+};
+$('open').onclick=()=>$('file').click();
+$('sample').onchange=e=>{const s=e.target.value;e.target.value='';if(s)start(s)};
+$('newBrief').onclick=()=>start('');
+$('language').onchange=e=>{
+  lang=e.target.value;
+  if(example&&example!=='edited')load(samples[lang][example],example);
+  else render();
+};
+for(const k of ['goal','revision','notes'])$(k).oninput=e=>{
+  if(k!=='notes'&&brief[k]!==e.target.value&&brief.checks.map((_,i)=>reopen(i)).some(Boolean))toast(t('reopen'));
+  brief[k]=e.target.value;
+  changed();
+};
+$('addWork').onclick=()=>{brief.work.push({who:'',target:'',task:''});renderRows('work',true);changed()};
+$('addCheck').onclick=()=>{brief.checks.push({test:'',state:'open',evidence:''});renderRows('checks',true);changed()};
+$('copy').onclick=async()=>{
+  const a=assess(brief);
+  const msg=[example?t('sampleNotice'):'',describe(brief,a),a.warnings.length?'':t('next')+' · '+a.next,t('noAuth')].filter(Boolean).join('\n\n');
+  try{await navigator.clipboard.writeText(msg);toast(t('copyOK'))}
+  catch{
+    const area=el('textarea');area.value=msg;area.readOnly=true;area.rows=10;area.setAttribute('aria-label',t('summary'));
+    promptBox(t('manual'),[area],[['close']]);area.select();
+  }
+};
+$('save').onclick=()=>{
+  if(!valid(brief))return toast(t('invalid'));
+  const a=el('a');
+  const file={...brief,checks:brief.checks.map(c=>c.test.trim()&&c.evidence.trim()?c:{...c,state:'open'})};
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)+'\n'],{type:'application/json'}));
+  a.download='build-together.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  dirty=false;
+  toast(t('saved'));
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+$('offline').hidden=location.protocol==='file:';
+render();
+</script>
+</body>
+</html>

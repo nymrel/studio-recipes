@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Build Together brief",
+  "description": "A shared outcome, contributions and checks. Blank fields and empty lists are valid in a draft.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "goal",
+    "revision",
+    "notes",
+    "work",
+    "checks"
+  ],
+  "properties": {
+    "format": {
+      "const": "build-together/1"
+    },
+    "goal": {
+      "type": "string",
+      "maxLength": 800,
+      "description": "Who needs what to get easier?"
+    },
+    "revision": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "The version or snapshot this brief describes."
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 3000,
+      "description": "Useful context, remaining questions and the next action."
+    },
+    "work": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "who",
+          "task",
+          "target"
+        ],
+        "properties": {
+          "who": {
+            "type": "string",
+            "maxLength": 80,
+            "description": "The person or agent contributing."
+          },
+          "task": {
+            "type": "string",
+            "maxLength": 350
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 180,
+            "description": "The file, section or other part of the work being changed."
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "test",
+          "state",
+          "evidence"
+        ],
+        "properties": {
+          "test": {
+            "type": "string",
+            "maxLength": 350,
+            "description": "The action to try and the expected result."
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "open",
+              "pass",
+              "fail"
+            ]
+          },
+          "evidence": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "What was observed. Leave blank if the check has not run."
+          }
+        }
+      },
+      "description": "Each row records a report. For the same test, differing reported states mean the result is open until the team reconciles them. Treat unnamed checks and reports without evidence as open. Evidence on open rows is context from an earlier attempt."
+    }
+  }
+}
