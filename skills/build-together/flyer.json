@@ -1,0 +1,14 @@
+{
+  "format": "build-together/1",
+  "goal": "A neighbor can tell when the free repair workshop starts from a phone photo of the flyer.",
+  "revision": "poster-2",
+  "notes": "Fictional example. The organizer still needs to confirm the room. Leave the room number off this draft.",
+  "work": [
+    {"who":"Sam","task":"Move the start time next to the date in larger type.","target":"Heading"},
+    {"who":"Lee","task":"Check the small photo before printing.","target":"Phone preview"}
+  ],
+  "checks": [
+    {"test":"Read the day and start time on a phone without zooming.","state":"pass","evidence":"Lee read Saturday at 10 am from the full photo."},
+    {"test":"Crop the bottom third. Can someone still tell when to arrive?","state":"fail","evidence":"Sam could see Saturday but the time was cut off."}
+  ]
+}

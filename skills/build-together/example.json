@@ -1,0 +1,30 @@
+{
+  "format": "build-together/1",
+  "goal": "People using a keyboard can export the same CSV as people using a mouse.",
+  "revision": "sample-build-7",
+  "notes": "Fictional example. Kit will try the keyboard check on this build and share the result with Jo.",
+  "work": [
+    {
+      "who": "Jo",
+      "task": "Make the Export button work with a keyboard while preserving mouse clicks.",
+      "target": "src/export.js"
+    },
+    {
+      "who": "Kit (AI)",
+      "task": "Add a test for keyboard activation that catches duplicate downloads.",
+      "target": "tests/export.test.js"
+    }
+  ],
+  "checks": [
+    {
+      "test": "Click Export once. One CSV should download with all three sample rows.",
+      "state": "pass",
+      "evidence": "Jo clicked Export once and opened one CSV containing all three sample rows."
+    },
+    {
+      "test": "Tab to Export and press Enter once. One CSV should download with the same three rows.",
+      "state": "open",
+      "evidence": ""
+    }
+  ]
+}

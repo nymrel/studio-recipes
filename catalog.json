@@ -45,6 +45,15 @@
       "execution": "instructions-only",
       "requiredCredentials": [],
       "scheduledByDefault": false
+    },
+    {
+      "id": "build-together",
+      "path": "skills/build-together/SKILL.md",
+      "type": "skill",
+      "version": "0.1.0",
+      "execution": "instructions-only",
+      "requiredCredentials": [],
+      "scheduledByDefault": false
     }
   ]
 }
