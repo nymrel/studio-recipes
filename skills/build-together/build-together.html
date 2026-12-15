@@ -27,7 +27,7 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-yZPYPPzwgAO/nWnKwdZfTe2nVcyx1FRrVw08s3tPFUE='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-4Fy9EmEQxm2aaiGiAA+Rnix0BlSDQfvaudkwyH5m6PI='; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
 <title>Build Together · Nymrel</title>
 <meta name="description" content="Start with one goal. Share work, compare observations and resolve disagreements with people and AI agents. A free offline editor with no account.">
 <link rel="canonical" href="https://nymrel-build-together.vercel.app/">
@@ -170,8 +170,10 @@ if(!Object.hasOwn(messages,lang))lang='en';
 const t=k=>messages[lang][k];
 let brief=blank(),example='',dirty=false,timer;
 const earlier=new WeakMap();
+const observation=s=>s.normalize('NFC').trim().replace(/\s+/g,' ');
+const unchanged=c=>earlier.has(c)&&earlier.get(c)===observation(c.evidence);
 function keepEvidence(c){
-  if(c.evidence.trim())earlier.set(c,c.evidence.trim());
+  if(c.evidence.trim())earlier.set(c,observation(c.evidence));
   else earlier.delete(c);
 }
 const isExample=b=>Object.values(samples).some(s=>Object.values(s).some(item=>item.goal===b.goal&&item.revision===b.revision));
@@ -227,6 +229,12 @@ function refresh(){
   $('issues').textContent=a.issues;
   $('overlap').textContent=a.overlap;
   $('revisionHelp').hidden=brief.checks.every(c=>c.state==='open');
+  brief.checks.forEach((c,i)=>{
+    const hint=$('earlier'+i),field=$('evidence'+i);
+    hint.hidden=!unchanged(c);
+    if(hint.hidden)field.removeAttribute('aria-describedby');
+    else field.setAttribute('aria-describedby',hint.id);
+  });
   $('stats').replaceChildren();
   for(const state of ['pass','fail','open']){
     const count=a.states.filter(s=>s===state).length;
@@ -272,7 +280,7 @@ function control(group,i,key){
   if(key==='state'){
     for(const state of ['open','pass','fail'])field.add(new Option(stateName(state),state));
     field.onchange=()=>{
-      if(field.value!=='open'&&earlier.has(row)&&earlier.get(row)===row.evidence.trim()){
+      if(field.value!=='open'&&unchanged(row)){
         field.value='open';
         toast(t('recheck'));
         $('evidence'+i).focus();
@@ -290,6 +298,11 @@ function control(group,i,key){
     field.oninput=()=>{
       if(key==='test'&&field.value!==row.test&&reopen(i))toast(t('testWarn'));
       row[key]=field.value;
+      // Undo or paste can restore the previous observation after a result was chosen.
+      if(key==='evidence'&&row.state!=='open'&&unchanged(row)){
+        reopen(i);
+        toast(t('recheck'));
+      }
       changed();
     };
   }
@@ -318,7 +331,10 @@ function renderRows(group,focus){
     }else{
       pair.className='control';
       pair.append(control(group,i,'state'),del);
-      entry.append(control(group,i,'test'),pair,control(group,i,'evidence'));
+      const hint=el('small',t('previous')+' · '+t('recheck'));
+      hint.id='earlier'+i;
+      hint.hidden=!unchanged(row);
+      entry.append(control(group,i,'test'),pair,control(group,i,'evidence'),hint);
     }
     root.append(entry);
   });
